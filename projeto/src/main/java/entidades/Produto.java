@@ -1,31 +1,39 @@
 package entidades;
 
-import java.time.LocalDate;
-
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
 
 @Entity
+@Table(name = "produto")
 public class Produto extends PanacheEntityBase {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public Integer codigo;
 
-    public String nome;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  public Long codigo;
 
-    public Integer quantidade;
+  @Column(nullable = false, length = 150)
+  public String nome;
 
-    public Double preco;
+  @Column(nullable = false, precision = 10, scale = 2)
+  public BigDecimal preco;
 
-    public LocalDate validade;
+  @Column(nullable = false)
+  public Integer quantidade;
 
-    @ManyToOne
-    public Categoria categoria;
+  @Column(nullable = false)
+  public LocalDate validade;
 
-    @ManyToOne
-    public Fabricante fabricante;
+  @ManyToOne
+  @JoinColumn(name = "categoria_codigo", nullable = false)
+  public Categoria categoria;
+
+  @ManyToOne
+  @JoinColumn(name = "fabricante_codigo", nullable = false)
+  public Fabricante fabricante;
+
+  @OneToMany(mappedBy = "produto")
+  public List<ItemVenda> itensVenda;
 }
